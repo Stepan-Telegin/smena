@@ -9,6 +9,7 @@ over the freed slot.
 ## Code style
 
 The project follows [Google Java Style](https://google.github.io/styleguide/javaguide.html).
+See [ADR 0001](docs/adr/0001-use-google-java-style.md) for the reasons.
 
 ## License
 
