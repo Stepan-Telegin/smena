@@ -6,6 +6,10 @@ over the freed slot.
 
 **Status:** in development, no features yet.
 
+## Code style
+
+The project follows [Google Java Style](https://google.github.io/styleguide/javaguide.html).
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
