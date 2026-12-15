@@ -9,7 +9,15 @@ over the freed slot.
 ## Tech stack
 
 - Java 21, Spring Boot 4.1.3
+- Spring Web MVC
+- springdoc-openapi (Swagger UI)
 - Maven (wrapper)
+
+## API documentation
+
+The API is described in [openapi.yaml](src/main/resources/static/openapi.yaml).
+Start the application with `.\mvnw.cmd spring-boot:run` (Windows) or `./mvnw spring-boot:run`,
+then open http://localhost:8080/swagger-ui.html.
 
 ## Code style
 
