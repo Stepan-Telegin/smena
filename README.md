@@ -6,6 +6,11 @@ over the freed slot.
 
 **Status:** in development, no features yet.
 
+## Tech stack
+
+- Java 21, Spring Boot 4.1.3
+- Maven (wrapper)
+
 ## Code style
 
 The project follows [Google Java Style](https://google.github.io/styleguide/javaguide.html).
