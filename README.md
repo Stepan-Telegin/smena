@@ -14,7 +14,13 @@ over the freed slot.
 ## Code style
 
 The project follows [Google Java Style](https://google.github.io/styleguide/javaguide.html).
-See [ADR 0001](docs/adr/0001-use-google-java-style.md) for the reasons.
+The format is checked by [Spotless](https://github.com/diffplug/spotless) during the build,
+and CI fails if the code is not formatted.
+
+Format the code:
+
+- Windows: `.\mvnw.cmd spotless:apply`
+- Linux and macOS: `./mvnw spotless:apply`
 
 ## License
 
