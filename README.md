@@ -1,5 +1,7 @@
 # Smena
 
+[![Build and test](https://github.com/Stepan-Telegin/smena/actions/workflows/build-and-test.yaml/badge.svg)](https://github.com/Stepan-Telegin/smena/actions/workflows/build-and-test.yaml)
+
 REST API for managing staff shifts in a small venue. Administrators create shifts
 and assign employees; employees can report an absence, and colleagues can take
 over the freed slot.
@@ -11,24 +13,41 @@ over the freed slot.
 - Java 21, Spring Boot 4.1.3
 - Spring Web MVC
 - springdoc-openapi (Swagger UI)
+- PostgreSQL 17 (Docker Compose)
 - Maven (wrapper)
+- GitHub Actions (CI)
+
+## Quick start
+
+Requirements: JDK 21 and Docker.
+
+```bash
+git clone https://github.com/Stepan-Telegin/smena.git
+cd smena
+cp .env.example .env
+docker compose up -d
+./mvnw spring-boot:run
+```
+
+On Windows, use `.\mvnw.cmd` instead of `./mvnw`.
+
+The application does not use the database yet.
+
+Stop the database: `docker compose down`.
+Stop it and delete its data: `docker compose down -v`.
 
 ## API documentation
 
 The API is described in [openapi.yaml](src/main/resources/static/openapi.yaml).
-Start the application with `.\mvnw.cmd spring-boot:run` (Windows) or `./mvnw spring-boot:run`,
-then open http://localhost:8080/swagger-ui.html.
+Start the application and open http://localhost:8080/swagger-ui.html.
 
 ## Code style
 
 The project follows [Google Java Style](https://google.github.io/styleguide/javaguide.html).
-The format is checked by [Spotless](https://github.com/diffplug/spotless) during the build,
+[Spotless](https://github.com/diffplug/spotless) checks the format during the build,
 and CI fails if the code is not formatted.
 
-Format the code:
-
-- Windows: `.\mvnw.cmd spotless:apply`
-- Linux and macOS: `./mvnw spotless:apply`
+Format the code with `./mvnw spotless:apply`.
 
 ## License
 
