@@ -13,6 +13,7 @@ over the freed slot.
 - Java 21, Spring Boot 4.1.3
 - Spring Web MVC
 - springdoc-openapi (Swagger UI)
+- Spring Boot Actuator
 - Spring Data JPA
 - PostgreSQL 17 (Docker Compose)
 - Flyway
@@ -28,7 +29,7 @@ Requirements: JDK 21 and Docker.
 git clone https://github.com/Stepan-Telegin/smena.git
 cd smena
 cp .env.example .env
-docker compose up -d
+docker compose up -d --wait
 ./mvnw spring-boot:run
 ```
 
@@ -51,6 +52,16 @@ Tests use Testcontainers, so Docker must be running.
 
 The API is described in [openapi.yaml](src/main/resources/static/openapi.yaml).
 Start the application and open http://localhost:8080/swagger-ui.html.
+
+## Health check
+
+Start the application and open:
+
+- http://localhost:8080/actuator/health
+- http://localhost:8080/actuator/info
+
+`health` returns `UP` when the database is available.
+`info` returns an empty object until application info is configured.
 
 ## Code style
 
