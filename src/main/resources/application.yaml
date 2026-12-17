@@ -12,6 +12,12 @@ spring:
       ddl-auto: validate
     open-in-view: false
 
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, info
+
 springdoc:
   swagger-ui:
     url: /openapi.yaml
