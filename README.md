@@ -6,14 +6,17 @@ REST API for managing staff shifts in a small venue. Administrators create shift
 and assign employees; employees can report an absence, and colleagues can take
 over the freed slot.
 
-**Status:** in development, no features yet.
+**Status:** in development. No API endpoints yet.
 
 ## Tech stack
 
 - Java 21, Spring Boot 4.1.3
 - Spring Web MVC
 - springdoc-openapi (Swagger UI)
+- Spring Data JPA
 - PostgreSQL 17 (Docker Compose)
+- Flyway
+- Testcontainers
 - Maven (wrapper)
 - GitHub Actions (CI)
 
@@ -31,10 +34,18 @@ docker compose up -d
 
 On Windows, use `.\mvnw.cmd` instead of `./mvnw`.
 
-The application does not use the database yet.
+The application connects to the database using values from `.env`.
 
 Stop the database: `docker compose down`.
 Stop it and delete its data: `docker compose down -v`.
+
+## Tests
+
+Tests use Testcontainers, so Docker must be running.
+
+```bash
+./mvnw verify
+```
 
 ## API documentation
 
